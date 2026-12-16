@@ -1,4 +1,4 @@
 {
-  "buildCommand": "set -e; mkdir -p public; cp index.html ai.html premium.html public/; for file in qt-media-*.tar; do tar -xf \"$file\" -C public; done",
+  "buildCommand": "set -e; mkdir -p public; cp index.html ai.html premium.html compare.html public/; for file in qt-media-*.tar; do tar -xf \"$file\" -C public; done",
   "outputDirectory": "public"
 }
