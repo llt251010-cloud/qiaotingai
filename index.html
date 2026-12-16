@@ -1071,8 +1071,8 @@ document.getElementById('aiContactCopy').onclick=async function(){
 
 ;(()=>{
  const host=document.querySelector('#compare'), template=host.querySelector('.comparison');
- const visibleCases=[1,2,0];
- const titles=['户外速开帐篷','多头电动按摩器','渐变色掌机保护壳','斜挎包','四瓣花项链','翻盖收纳圆茶几','水晶融蜡灯'];
+ const visibleCases=[7,1,2,0];
+ const titles=['户外速开帐篷','多头电动按摩器','渐变色掌机保护壳','斜挎包','四瓣花项链','翻盖收纳圆茶几','水晶融蜡灯','磁力片城堡积木'];
  const rows=visibleCases.map(n=>{
  const title=titles[n];
  const row=document.createElement('article'),heading=document.createElement('h3');
@@ -1134,7 +1134,7 @@ document.getElementById('aiContactCopy').onclick=async function(){
  const necklace=photos.map(im=>[im.src,im.alt]);
  const bag=[["qt-127-00.webp","实物图｜斜挎包"],["qt-127-01.webp","交付成图 1｜正面白底"],["qt-127-02.webp","交付成图 2｜侧前方白底"],["qt-127-03.webp","交付成图 3｜面料与口袋"],["qt-127-04.webp","交付成图 4｜尺寸"],["qt-127-05.webp","交付成图 5｜收纳分区"],["qt-127-06.webp","交付成图 6｜随身取物"],["qt-127-07.webp","交付成图 7｜穿搭场景"],["qt-127-08.webp","交付成图 8｜多角度展示"]];
  const game=[["qt-105-00.webp","实物图｜渐变色掌机保护壳"],["qt-105-02.webp","渐变色掌机保护壳｜交付成图 1"],["qt-105-01.webp","渐变色掌机保护壳｜交付成图 2"],["qt-105-03.webp","渐变色掌机保护壳｜交付成图 3"],["qt-105-04.webp","渐变色掌机保护壳｜交付成图 4"],["qt-105-05.webp","渐变色掌机保护壳｜交付成图 5"],["qt-105-06.webp","渐变色掌机保护壳｜交付成图 6"],["qt-105-07.webp","渐变色掌机保护壳｜交付成图 7"],["qt-105-08.webp","渐变色掌机保护壳｜A+ 详情长图"]];const coffeeTable=[["qt-135-00.webp","实物图｜翻盖收纳圆茶几"],["qt-135-01.webp","翻盖收纳圆茶几｜交付成图 1"],["qt-135-02.webp","翻盖收纳圆茶几｜交付成图 2"],["qt-135-03.webp","翻盖收纳圆茶几｜交付成图 3"],["qt-135-04.webp","翻盖收纳圆茶几｜交付成图 4"],["qt-135-05.webp","翻盖收纳圆茶几｜交付成图 5"],["qt-135-06.webp","翻盖收纳圆茶几｜交付成图 6"],["qt-135-07.webp","翻盖收纳圆茶几｜交付成图 7"]];
- const set=[[["qt-136-00.webp","实物图｜户外速开帐篷"],["qt-136-01.jpg","户外速开帐篷｜交付成图 1"],["qt-136-03.jpg","户外速开帐篷｜交付成图 2"],["qt-136-02.jpg","户外速开帐篷｜交付成图 3"],["qt-136-04.jpg","户外速开帐篷｜交付成图 4"],["qt-136-05.jpg","户外速开帐篷｜交付成图 5"],["qt-136-06.jpg","户外速开帐篷｜交付成图 6"]],[["qt-103-00.webp","实物图｜多头电动按摩器"],["qt-103-03.webp","多头电动按摩器｜交付成图 1"],["qt-103-01.webp","多头电动按摩器｜交付成图 2"],["qt-103-02.webp","多头电动按摩器｜交付成图 3"],["qt-103-04.webp","多头电动按摩器｜交付成图 4"],["qt-103-05.webp","多头电动按摩器｜交付成图 5"],["qt-103-06.webp","多头电动按摩器｜交付成图 6"],["qt-103-07.webp","多头电动按摩器｜交付成图 7"]],game,bag,necklace,coffeeTable,[["qt-75-00.webp","实物图｜水晶融蜡灯"],["qt-75-02.webp","水晶融蜡灯｜交付成图 1"],["qt-75-01.webp","水晶融蜡灯｜交付成图 2"],["qt-75-03.webp","水晶融蜡灯｜交付成图 3"],["qt-75-04.webp","水晶融蜡灯｜交付成图 4"],["qt-75-05.webp","水晶融蜡灯｜交付成图 5"],["qt-75-06.webp","水晶融蜡灯｜交付成图 6"],["qt-75-07.webp","水晶融蜡灯｜交付成图 7"],["qt-75-08.webp","水晶融蜡灯｜A+ 详情长图"]]][n];count=set.length-1;
+ const set=[[["qt-136-00.webp","实物图｜户外速开帐篷"],["qt-136-01.jpg","户外速开帐篷｜交付成图 1"],["qt-136-03.jpg","户外速开帐篷｜交付成图 2"],["qt-136-02.jpg","户外速开帐篷｜交付成图 3"],["qt-136-04.jpg","户外速开帐篷｜交付成图 4"],["qt-136-05.jpg","户外速开帐篷｜交付成图 5"],["qt-136-06.jpg","户外速开帐篷｜交付成图 6"]],[["qt-103-00.webp","实物图｜多头电动按摩器"],["qt-103-03.webp","多头电动按摩器｜交付成图 1"],["qt-103-01.webp","多头电动按摩器｜交付成图 2"],["qt-103-02.webp","多头电动按摩器｜交付成图 3"],["qt-103-04.webp","多头电动按摩器｜交付成图 4"],["qt-103-05.webp","多头电动按摩器｜交付成图 5"],["qt-103-06.webp","多头电动按摩器｜交付成图 6"],["qt-103-07.webp","多头电动按摩器｜交付成图 7"]],game,bag,necklace,coffeeTable,[["qt-75-00.webp","实物图｜水晶融蜡灯"],["qt-75-02.webp","水晶融蜡灯｜交付成图 1"],["qt-75-01.webp","水晶融蜡灯｜交付成图 2"],["qt-75-03.webp","水晶融蜡灯｜交付成图 3"],["qt-75-04.webp","水晶融蜡灯｜交付成图 4"],["qt-75-05.webp","水晶融蜡灯｜交付成图 5"],["qt-75-06.webp","水晶融蜡灯｜交付成图 6"],["qt-75-07.webp","水晶融蜡灯｜交付成图 7"],["qt-75-08.webp","水晶融蜡灯｜A+ 详情长图"]],[["qt-123-00.webp","实物图｜磁力片城堡积木"],["qt-123-04.webp","磁力片城堡积木｜交付成图 1"],["qt-123-01.webp","磁力片城堡积木｜交付成图 2"],["qt-123-02.webp","磁力片城堡积木｜交付成图 3"],["qt-123-03.webp","磁力片城堡积木｜交付成图 4"],["qt-123-05.webp","磁力片城堡积木｜交付成图 5"],["qt-123-06.webp","磁力片城堡积木｜交付成图 6"]]][n];count=set.length-1;
  section.querySelector('.cmTotal').textContent=String(count).padStart(2,'0');
  photos.forEach((im,i)=>{if(i>count){originals[i].remove();return} [im.src,im.alt]=set[i]});
  originals[0].setAttribute('aria-label','放大'+photos[0].alt);sync();
