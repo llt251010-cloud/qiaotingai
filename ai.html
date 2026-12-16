@@ -520,7 +520,13 @@ footer{font-size:12px;padding:22px 0 34px}footer button{display:none}
 }
 @media(min-width:701px) and (max-width:800px){header .nav .btn svg{display:none}}
 </style>
-<style>#work .qtMethod{margin:0 0 clamp(20px,2vw,32px);padding-left:clamp(14px,1.3vw,24px);border-left:2px solid #b49360;color:#514c46;font-size:clamp(15px,1.05vw,18px);line-height:1.75;text-align:left}#work .qtMethod strong{display:block;color:#241e18;font-size:1.17em;font-weight:600;margin-bottom:5px}#work .qtMethod p{margin:0;max-width:76em}#work .qtMethod p+p{margin-top:3px}@media(max-width:650px){#work .qtMethod{font-size:14px;line-height:1.65}#work .qtMethod p+p{margin-top:6px}}</style><style>@media(max-width:390px){#header .logo{font-size:clamp(13px,4.1vw,16px);letter-spacing:.04em;white-space:nowrap}}</style><style>#contact #qr{display:block;width:min(300px,42dvh,100%);height:auto;aspect-ratio:1;max-width:100%;max-height:none;object-fit:cover;object-position:50% 60.4%;margin:0 auto}#contact{max-height:94dvh;overflow-y:auto}#contact #contactHint{font-size:15px;line-height:1.6}</style></head>
+<style>
+#qualityPoster{display:block;width:min(100%,820px,88vh);margin:0 auto clamp(22px,2.4vw,38px);cursor:zoom-in;background:#110e0b;box-shadow:0 8px 24px #35220d1c}
+#qualityPoster img{display:block;width:100%;height:auto}
+#qualityPoster:focus-visible{outline:2px solid #987344;outline-offset:5px}
+#zoom.qualityView img{max-height:91dvh;width:auto;height:auto}
+@media(max-width:700px){#qualityPoster{width:100%}#zoom.qualityView{overflow:auto}#zoom.qualityView img{width:850px;max-width:none;max-height:none;margin:48px 0 0}}
+</style><style>@media(max-width:390px){#header .logo{font-size:clamp(13px,4.1vw,16px);letter-spacing:.04em;white-space:nowrap}}</style><style>#contact #qr{display:block;width:min(300px,42dvh,100%);height:auto;aspect-ratio:1;max-width:100%;max-height:none;object-fit:cover;object-position:50% 60.4%;margin:0 auto}#contact{max-height:94dvh;overflow-y:auto}#contact #contactHint{font-size:15px;line-height:1.6}</style></head>
 <body id="top" class="casePage" data-page="ai">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
 <symbol id="brand" viewBox="0 0 44 44"><path fill="currentColor" fill-rule="evenodd" d="M22 2a19 19 0 1 0 0 38h21l-8.2-8.4A19 19 0 0 0 22 2ZM21 8C20 16 17 19 8 21c9 1 12 4 13 13 2-9 5-12 13-13-8-2-11-5-13-13Z"/></symbol>
@@ -544,7 +550,7 @@ footer{font-size:12px;padding:22px 0 34px}footer button{display:none}
   <button class="btn dark" data-contact="ai">免费试做 1 张<svg><use href="#arrow"/></svg></button>
 </div>
 <section id="work" class="wrap" aria-label="AI 案例">
-  <div class="qtMethod"><strong>突出卖点，还原产品原貌</strong><p>乔亭的设计师会围绕每张图的核心卖点，精简文案、去掉重复图标，修正不合理的场景细节。</p><p>如果产品出现变形，我们会将原图中的产品抠出，重新叠合到画面中，保留实物的比例、结构和细节。</p></div><div class="sectionHead" ><div id="filters" role="group" aria-label="按产品类型筛选"></div></div>
+  <button id="qualityPoster" type="button" aria-label="放大查看 AI 出图品质对比"><img src="qt-129-01.webp" width="1536" height="1024" alt="同样是 AI 出图，品质大不一样。乔亭设计工作室精简文案、突出卖点、清理不合理元素，并叠加实物原图修正变形。"></button><div class="sectionHead" ><div id="filters" role="group" aria-label="按产品类型筛选"></div></div>
   <div id="portfolio">
     <div class="grid" id="grid"></div>
     
@@ -726,6 +732,13 @@ $('big').addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0]
 $('big').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y)){select(idx-Math.sign(dx));swipe=Date.now()}},{passive:true});
 $('big').onclick=()=>{if(Date.now()-swipe<400)return;$('zoomimg').src=$('mainimg').src;$('zoomimg').alt=$('mainimg').alt;$('zoom').showModal();$('zoom').scrollTop=0};
 $('zoomimg').onclick=()=>$('zoom').close();
+$('qualityPoster').onclick=()=>{
+ const source=$('qualityPoster').querySelector('img'), image=$('zoomimg'), dialog=$('zoom');
+ image.src=source.src;image.alt=source.alt;
+ dialog.classList.add('qualityView');
+ dialog.addEventListener('close',()=>dialog.classList.remove('qualityView'),{once:true});
+ dialog.showModal();dialog.scrollTo(0,0);
+};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
 const contactInfo={

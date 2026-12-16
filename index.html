@@ -465,7 +465,7 @@ footer{font-size:12px;padding:22px 0 34px}footer button{display:none}
  .buyer{padding:22px 18px;font-size:15px}
 }
 .hero[data-work="102"]{--base:#171311;--glow:#775234}
-.hero[data-work="102"] #mosaic{aspect-ratio:2/1;width:100%;justify-self:center;cursor:zoom-in}
+.hero[data-work="102"] #mosaic{aspect-ratio:3/2;width:100%;justify-self:center;cursor:zoom-in}
 .hero .intro h1{font-size:clamp(34px,4.2vw,72px);margin:20px 0}
 .studioCopy{max-width:34em;font-size:clamp(15px,1.1vw,18px);line-height:1.85;color:#eee9e3;text-wrap:pretty}
 .studioCopy strong{font-size:1.2em;color:#ffdaaa}
@@ -821,7 +821,7 @@ const $=id=>document.getElementById(id);
 const icon=(id='arrow')=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const two=n=>String(n).padStart(2,'0');
 const find=id=>works.find(w=>w.id===id);
-const quality={name:'AI 出图品质对比',pics:['qt-129-01.webp']};const slides=[[129,0],[102,0]];
+const quality={name:'AI 出图品质对比',pics:['qt-129-01.webp']};const slides=[[102,0],[129,0]];
 let slide=0,cur,idx=0,ap=false,imageRequest=0;
 const modal=$('gallery');
 const mobileNav=matchMedia('(max-width:700px)');
@@ -845,7 +845,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('header').classList.contains('menuOpen')){e.preventDefault();closeMenu(true)}
 });
 mobileNav.addEventListener('change',()=>closeMenu());
-const poster={name:'亚马逊视觉服务 · AI 快速出图与精品定制作图',pics:['qt-102-03.webp']};
+const poster={name:'亚马逊视觉服务 · AI 快速出图与精品定制作图',pics:['qt-102-04.webp']};
 function feature(n){
  slide=(n+slides.length)%slides.length;
  const [id,frame]=slides[slide],item=id===129?quality:id===102?poster:find(id);
