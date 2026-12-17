@@ -25,45 +25,69 @@ for(const page of ['index.html','ai.html','premium.html','compare.html']){
 }
 for(const name of portfolio) if(!all.has(name)) throw Error('Unknown case asset '+name);
 stats.cases=portfolio.size;
-async function marks(w,h,sourceImage){
-  // Evaluate a small greyscale proxy so that the signature avoids text and busy edges.
-  const width=Math.round(Math.min(w*.218,h*.365));
-  const rows=Math.max(1,Math.round(h/w));
-  const sw=240,sh=Math.max(20,Math.round(sw*h/w));
+// Scene boundaries from each original A+ layout, in relative units.
+const cuts={
+  'qt-75-08.webp':[26,99,171,249,340,406],
+  'qt-77-08.webp':[0,70,140,209,279,349,418],
+  'qt-105-08.webp':[0,72,142,222,304,385,466,547,628,710],
+  'qt-137-08.webp':[0,83,126,203,273,351,414,488],
+  'qt-139-07.webp':[0,502,737,1064,1365,1682,1966],
+  'qt-125-09.webp':Array.from({length:14},(_,i)=>i),
+  'qt-125-10.webp':Array.from({length:14},(_,i)=>i)
+};
+// Keep logos clear of prominent lettering in the featured layouts.
+const positions={
+  'qt-139-03.webp':[[.095,.289],null,[.565,.694]],
+  'qt-139-04.webp':[null,[.318,.423],null],
+  'qt-139-05.webp':[[.09,.286]],
+  'qt-139-07.webp':[null,null,[.022,.389],null,null,[.024,.869]],
+  'qt-62-03.webp':[[.415,.147]],
+  'qt-62-04.webp':[[.061,.021]],
+  'qt-79-06.webp':[null,null,[.735,.863]],
+  'qt-34-07.webp':[[.012,.064]],
+  'qt-34-03.webp':[null,null,[.723,.736]]
+};
+async function marks(w,h,sourceImage,file){
+  const width=Math.round(w*.205), height=Math.round(width*244/1176);
+  const sw=288,sh=Math.max(24,Math.round(sw*h/w));
   const pixels=await sourceImage.clone().resize(sw,sh,{fit:'fill'}).removeAlpha().greyscale().raw().toBuffer();
   const layers=[];
-  for(let row=0;row<rows;row++){
-    const height=Math.round(width*244/1176);
-    const inset=Math.round(Math.min(w,h/rows)*.04);
-    const right=w-inset-width;
-    const base=Math.round((row+1)*h/rows)-height-inset;
-    const top=Math.round(row*h/rows)+inset;
-    const options=[[right,base,0],[inset,base,5],[right,top,13],[inset,top,16]];
-    for (const dy of [0.065,0.13,0.195]){
-      const y=base-Math.round(h/rows*dy);
-      options.push([right,y,17+dy*43],[inset,y,21+dy*43]);
-    }
+  const scenes=cuts[file] || (w>1.6*h || /^qt-125-1[2-6]\./.test(file) || file.endsWith('.svg') ? [0,1] : null);
+  if(!scenes && h>1.65*w)throw Error('Missing A+ scene boundaries: '+file);
+  const zones=scenes ? scenes.slice(1).map((end,i)=>[scenes[i]/scenes.at(-1),end/scenes.at(-1),i%2 ? .16:.84])
+    : [[.008,.336,.17],[.35,.65,.5],[.685,.975,.83]];
+  for(const [index,[start,end,anchor]] of zones.entries()){
+    const center=!scenes && index===1;
+    const xs=scenes?[.15,.21,.29,.71,.79,.85]:center?[.365,.41,.455,.5,.545,.59,.635]:
+      index===0?[.137,.17,.21,.25,.29,.33,.38,.43]:[.57,.62,.67,.71,.75,.79,.83,.863];
+    const minY=Math.ceil(h*start+Math.min((end-start)*h*.06,w*.024));
+    const maxY=Math.floor(h*end-height-Math.min((end-start)*h*.06,w*.024));
+    const target=scenes ? .79:center ? .5:index===0 ? .21:.79;
     let best;
-    for (const [x,y,bias] of options){
-      const x0=Math.floor(x*sw/w),x1=Math.ceil((x+width)*sw/w);
-      const y0=Math.floor(y*sh/h),y1=Math.ceil((y+height)*sh/h);
-      let n=0,total=0,sq=0,edges=0;
+    for(const cx of xs)for(let t=0;t<=12;t++){
+      const fixed=positions[file]?.[index];
+      const x=Math.round(fixed ? fixed[0]*w : w*cx-width/2);
+      const y=Math.round(fixed ? fixed[1]*h : minY+(maxY-minY)*t/12);
+      const x0=Math.floor(x*sw/w)-1,x1=Math.ceil((x+width)*sw/w)+1;
+      const y0=Math.max(1,Math.floor(y*sh/h)-1),y1=Math.min(sh,Math.ceil((y+height)*sh/h)+1);
+      let n=0,total=0,sq=0,edges=0,strong=0;
       for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){
-        const k=j*sw+i, v=pixels[k];
-        n++;total+=v;sq+=v*v;
-        edges+=Math.abs(v-pixels[k-1])+Math.abs(v-pixels[k-sw]);
+        const k=j*sw+i,v=pixels[k];
+        const d=Math.abs(v-pixels[k-1])+Math.abs(v-pixels[k-sw]);
+        n++;total+=v;sq+=v*v;edges+=d;if(d>55)strong++;
       }
       const avg=total/n;
-      const score=bias+Math.sqrt(Math.max(0,sq/n-avg*avg))*.45+edges/n*.65;
-      if(!best || score<best.score)best={left:x,top:y,avg,score};
+      const bias=(scenes?8:50)*Math.abs(cx-anchor)+Math.abs(t/12-target)*(scenes?9:13);
+      const score=bias+Math.sqrt(Math.max(0,sq/n-avg*avg))*.32+edges/n*.78+strong/n*45;
+      if(!best||score<best.score)best={left:x,top:y,avg,score};
     }
-    const light=best.avg<141;
-    const key=width+'-'+light;
+    const light=best.avg<136;
+    const opacity=light?(center ? .30:.35):(center ? .25:best.avg>220 ? .27:.32);
+    const key=[width,light,opacity].join('-');
     if(!memo.has(key))memo.set(key,(async()=>{
       const alpha=await sharp(stampFile).resize(width,height,{fit:'fill'}).extractChannel('alpha').raw().toBuffer();
-      const opacity=light ? .48 : .37;
       for(let i=0;i<alpha.length;i++)alpha[i]=Math.round(alpha[i]*opacity);
-      const background=light?'#fffefa':'#20232a';
+      const background=light?'#ffffff':'#101114';
       return sharp({create:{width,height,channels:3,background}}).joinChannel(alpha,{raw:{width,height,channels:1}}).png().toBuffer();
     })());
     layers.push({input:await memo.get(key),left:best.left,top:best.top});
@@ -77,7 +101,7 @@ async function render(file){
   let {width:w,height:h}=await image.metadata();
   const rescale=w===1254 && h===1254;
   if(rescale){w=h=1000;image.resize(1000,1000);stats.resized++}
-  // This archive includes finished, watermarked copies of cases 103, 104 and 139.
+  // qt-media-22.tar includes finished, watermarked copies of cases 103, 104 and 139.
   if (isCase && /^qt-(103|104|139)-0[1-7]\.webp$/.test(file)) {
     fs.copyFileSync(original,out);
     stats.stamped++;
@@ -94,12 +118,12 @@ async function render(file){
     for(const m of chunks){
       const panel=sharp(Buffer.from(m[1],'base64'));
       const {width,height}=await panel.metadata();
-      const marked=await panel.composite(await marks(width,height,panel)).webp({quality:93,effort:3}).toBuffer();
+      const marked=await panel.composite(await marks(width,height,panel,file)).webp({quality:93,effort:3}).toBuffer();
       xml=xml.replace(m[0],'data:image/webp;base64,'+marked.toString('base64'));
     }
     fs.writeFileSync(out,xml);
   }else{
-    if(add)image.composite(await marks(w,h,image));
+    if(add)image.composite(await marks(w,h,image,file));
     if(file.endsWith('.jpg'))image.jpeg({quality:94,chromaSubsampling:'4:4:4'});
     else image.webp({quality:93,effort:3,smartSubsample:true});
     await image.toFile(out);
