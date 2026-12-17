@@ -27,6 +27,7 @@ for(const name of portfolio) if(!all.has(name)) throw Error('Unknown case asset 
 stats.cases=portfolio.size;
 // Scene boundaries from each original A+ layout, in relative units.
 const cuts={
+  'qt-106-10.webp':[0,1,2,3,4,5,6],
   'qt-75-08.webp':[26,99,171,249,340,406],
   'qt-77-08.webp':[0,70,140,209,279,349,418],
   'qt-105-08.webp':[0,72,142,222,304,385,466,547,628,710],
