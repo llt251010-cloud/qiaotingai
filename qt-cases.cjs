@@ -77,8 +77,8 @@ async function render(file){
   let {width:w,height:h}=await image.metadata();
   const rescale=w===1254 && h===1254;
   if(rescale){w=h=1000;image.resize(1000,1000);stats.resized++}
-  // This archive includes finished, watermarked copies of cases 103 and 104.
-  if (isCase && /^qt-(103|104)-0[1-7]\.webp$/.test(file)) {
+  // This archive includes finished, watermarked copies of cases 103, 104 and 139.
+  if (isCase && /^qt-(103|104|139)-0[1-7]\.webp$/.test(file)) {
     fs.copyFileSync(original,out);
     stats.stamped++;
     return;
