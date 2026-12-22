@@ -705,7 +705,7 @@ body .service.custom{background:radial-gradient(ellipse at top right,#59412b,#30
 <div class="wrap"><button id="pricePoster" type="button" aria-label="放大查看电商作图服务报价"><img loading="lazy" width="1672" height="941" src="qt-130-01.webp" alt="电商作图服务：AI 快速出图每套 399 元，含 7 张主图和 4 张 A+ 详情图。精品定制作图每套 1000 元起，含 7 张主图和 4 至 6 张 A+ 详情图。"></button></div>
 <section id="premiumWork" class="wrap featuredPremium" aria-labelledby="premiumWorkTitle">
 <div class="sectionHead"><h2 class="caseHeading" id="premiumWorkTitle">精品案例精选</h2><a class="trial" href="premium.html">查看全部精品案例<svg><use href="#arrow"/></svg></a></div><div class="qtOffer"><div><strong>¥1,000</strong> 起 / 套</div><div><b>7 张主图 + 4–6 张 A+ 详情图</b> <span class="psdTag">提供可编辑 PSD 源文件</span><p>按品牌风格定制场景、光影与排版，可按需求调整构图和细节。</p></div></div>
-<p class="sampleHint" id="premiumSampleHint" hidden>部分案例为 AI 排版预览</p>
+
 <div class="grid" id="premiumGrid"></div>
 <p class="premiumEmpty" id="premiumEmpty" hidden>按品牌风格策划构图、卖点与排版。<a href="premium.html">了解精品定制服务</a></p>
 </section>
@@ -907,7 +907,7 @@ function initCases(){
   render('全部');
   $('grid').append(moreCasesLink('ai','全部 AI 案例'));
   const premium=works.filter(w=>w.collection==='premium').slice(0,9);
-  $('premiumSampleHint').hidden=!premium.some(w=>w.previewOnly);
+  
   $('premiumEmpty').hidden=!!premium.length;
   $('premiumGrid').hidden=!premium.length;
   for(const item of premium)$('premiumGrid').append(workCard(item));

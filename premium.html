@@ -572,7 +572,7 @@ footer{font-size:12px;padding:22px 0 34px}footer button{display:none}
   <button class="btn dark" data-contact="premium">咨询精品定制<svg><use href="#arrow"/></svg></button>
 </div>
 <section id="work" class="wrap" aria-label="精品案例">
-  <div class="sectionHead" ><div id="filters" role="group" aria-label="按产品类型筛选"></div><span class="sampleHint">部分案例为 AI 排版预览</span></div>
+  <div class="sectionHead" ><div id="filters" role="group" aria-label="按产品类型筛选"></div></div>
   <div id="portfolio">
     <div class="grid" id="grid"></div>
     
@@ -671,7 +671,7 @@ function initCases(){
   render('全部');
   $('grid').append(moreCasesLink('ai','全部 AI 案例'));
   const premium=works.filter(w=>w.collection==='premium').slice(0,9);
-  $('premiumSampleHint').hidden=!premium.some(w=>w.previewOnly);
+  
   $('premiumEmpty').hidden=!!premium.length;
   $('premiumGrid').hidden=!premium.length;
   for(const item of premium)$('premiumGrid').append(workCard(item));
